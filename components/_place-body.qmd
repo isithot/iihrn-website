@@ -132,7 +132,7 @@ md`Average so far<br>hotter than **${percentRating}** of days for this time of y
 d3regression = require("d3-regression@1.3.10")
 
 hist_path = `${bucket_processed}historical_${stationId}.txt`
-historical = FA(hist_path).csv({typed: true})
+historical = (await FA(hist_path).csv({typed: true})).filter(d => d.Tavg != null)
 
 plotCaption = "© isithotrightnow.com"
 
